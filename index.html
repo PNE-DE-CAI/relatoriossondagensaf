@@ -3,201 +3,496 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Sondagem - Material Horizonte</title>
+    <title>Sistema de Sondagem – Material Horizonte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #eef1f5;
+            --surface: #ffffff;
+            --surface-alt: #f4f6fa;
+            --primary: #0b1d3a;
+            --primary-light: #163a6e;
+            --accent: #c9963b;
+            --accent-light: #f0dfa8;
+            --green: #1a7a3a;
+            --green-bg: #e2f5e8;
+            --yellow: #9a7b1a;
+            --yellow-bg: #fef8e0;
+            --red: #a12a2a;
+            --red-bg: #fbe4e4;
+            --text: #1c2534;
+            --text-muted: #6b7789;
+            --border: #d0d7e2;
+            --radius: 10px;
+            --shadow: 0 4px 24px rgba(11,29,58,.08);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
-            color: #1a2a3a;
+            font-family: 'Lora', Georgia, serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
         }
-        .container {
-            max-width: 1200px;
+
+        .top-bar {
+            background: var(--primary);
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .top-bar svg { flex-shrink: 0; }
+        .top-bar h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+        .top-bar span {
+            font-size: 13px;
+            color: var(--accent-light);
+            font-style: italic;
+        }
+
+        .wrapper {
+            max-width: 1320px;
             margin: 0 auto;
-            background: #fff;
-            padding: 25px 30px;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 24px 20px 60px;
         }
-        h1 {
-            font-size: 28px;
-            color: #003366;
-            border-bottom: 3px solid #003366;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-        }
+
         .grid-2 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
         }
-        .form-section {
-            background: #f8faff;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #dce3ed;
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
         }
-        .form-section h2 {
-            font-size: 20px;
-            color: #003366;
-            margin-bottom: 15px;
+
+        .card h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .form-group {
-            margin-bottom: 15px;
+        .card h2 .icon {
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            background: var(--primary);
+            color: #fff;
+            flex-shrink: 0;
         }
+
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin: 20px 0 10px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .form-group { margin-bottom: 12px; }
         .form-group label {
             display: block;
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 4px;
-            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
         }
-        .form-group input, .form-group select, .form-group textarea {
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #bcc9db;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: 0.2s;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: #003366;
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11,29,58,.1);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(0,51,102,0.15);
         }
+        .form-group textarea { resize: vertical; }
+
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             gap: 10px;
         }
-        .btn {
-            background: #003366;
-            color: #fff;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            font-size: 16px;
+
+        .cena-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 2px;
+            min-height: 16px;
+            line-height: 1.3;
+        }
+
+        .info-box {
+            background: var(--yellow-bg);
+            border-left: 4px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-size: 13px;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        .info-box strong { color: var(--primary); }
+
+        .nivel-legenda {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .nivel-legenda div {
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            text-align: center;
             font-weight: 600;
+        }
+        .nl-v { background: var(--green-bg); color: var(--green); }
+        .nl-a { background: var(--yellow-bg); color: var(--yellow); }
+        .nl-r { background: var(--red-bg); color: var(--red); }
+
+        .btn-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .btn {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius);
+            padding: 10px 20px;
             cursor: pointer;
-            transition: 0.2s;
-            margin-right: 10px;
-            margin-top: 5px;
+            transition: background .2s, transform .1s;
         }
-        .btn:hover { background: #001f4d; }
-        .btn-secondary { background: #6c7a8d; }
-        .btn-secondary:hover { background: #4e5a69; }
-        .btn-success { background: #1e7e34; }
-        .btn-success:hover { background: #136b28; }
-        .btn-danger { background: #b22222; }
-        .btn-danger:hover { background: #8b1a1a; }
-        .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
-        .relatorio {
-            margin-top: 30px;
-            background: #fafcff;
-            border: 1px solid #dce3ed;
-            border-radius: 12px;
-            padding: 25px;
-        }
-        .relatorio h2 {
-            font-size: 22px;
-            color: #003366;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #003366;
-            padding-bottom: 8px;
-        }
-        .relatorio .dados-aluno {
-            background: #eef3fa;
-            padding: 12px 18px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .btn:active { transform: scale(.97); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: #b0842f; }
+        .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+        .btn-ghost:hover { background: #e6eaf0; }
+        .btn-danger { background: var(--red); color: #fff; }
+        .btn-danger:hover { background: #841e1e; }
+        .btn-sm { font-size: 12px; padding: 5px 12px; }
+
+        /* Lista de alunos */
+        .aluno-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
             display: flex;
-            flex-wrap: wrap;
-            gap: 15px 30px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            transition: background .15s;
         }
-        .relatorio .dados-aluno span { font-weight: 600; }
-        .relatorio .bloco { margin-bottom: 20px; }
-        .relatorio .bloco h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-            color: #003366;
-        }
-        .relatorio .bloco ul {
-            list-style: none;
-            padding-left: 5px;
-        }
-        .relatorio .bloco ul li {
-            padding: 6px 0 6px 28px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="%23003366"/></svg>') left center no-repeat;
-            background-size: 16px;
-            margin-bottom: 2px;
-        }
-        .relatorio .bloco ul li.consolidado { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="%231e7e34"/></svg>'); }
-        .relatorio .bloco ul li.aprendizagem { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="%23b8860b"/></svg>'); }
-        .relatorio .bloco ul li.nao-adquirido { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="%23b22222"/></svg>'); }
+        .aluno-item:hover { background: var(--surface-alt); }
+        .aluno-item:last-child { border-bottom: none; }
+        .aluno-nome { font-weight: 700; color: var(--primary); }
+        .aluno-info { color: var(--text-muted); font-size: 12px; }
+        .aluno-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
         .badge {
             display: inline-block;
-            padding: 2px 12px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 13px;
-            margin-left: 6px;
+            padding: 1px 10px;
+            border-radius: 20px;
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            vertical-align: middle;
         }
-        .badge-verde { background: #1e7e34; color: #fff; }
-        .badge-amarelo { background: #b8860b; color: #fff; }
-        .badge-vermelho { background: #b22222; color: #fff; }
-        .export-import {
-            background: #eef3fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
+        .badge-v { background: var(--green); color: #fff; }
+        .badge-a { background: var(--yellow); color: #fff; }
+        .badge-r { background: var(--red); color: #fff; }
+
+        .export-area {
+            margin-top: 16px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
         }
-        .export-import textarea {
+        .export-area h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        .export-area textarea {
             width: 100%;
-            height: 80px;
-            border: 1px solid #bcc9db;
-            border-radius: 6px;
+            height: 70px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             padding: 8px;
             font-family: monospace;
-            font-size: 13px;
+            font-size: 12px;
+            resize: vertical;
         }
-        .hidden { display: none; }
-        @media (max-width: 800px) {
+
+        /* Relatório */
+        .relatorio-wrap {
+            margin-top: 28px;
+        }
+        .relatorio {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .relatorio-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dados-chip {
+            background: var(--surface-alt);
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            font-size: 13.5px;
+        }
+        .dados-chip strong { color: var(--primary); }
+
+        .pos-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 18px;
+        }
+        .pos-box p { font-size: 14px; margin-bottom: 4px; }
+        .pos-box .sub { font-size: 12.5px; color: var(--text-muted); }
+
+        .progress-wrap { margin: 10px 0 4px; }
+        .progress-label { font-size: 13px; margin-bottom: 4px; font-weight: 600; }
+        .progress-bar {
+            height: 20px;
+            background: #e2e6ec;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            transition: width .5s ease;
+        }
+
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .alert-red { background: var(--red-bg); color: var(--red); border: 1px solid #f0b8b8; }
+        .alert-green { background: var(--green-bg); color: var(--green); border: 1px solid #b6e5c5; }
+        .alert-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid #e8da8a; }
+
+        .hab-section { margin-bottom: 18px; }
+        .hab-section h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .hab-section ul { list-style: none; padding-left: 0; }
+        .hab-section ul li {
+            padding: 5px 0 5px 26px;
+            font-size: 13px;
+            line-height: 1.45;
+            position: relative;
+        }
+        .hab-section ul li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .hab-consolidado li::before { background: var(--green); }
+        .hab-aprendizagem li::before { background: var(--yellow); }
+        .hab-nao li::before { background: var(--red); }
+
+        .vol-grupo { margin-bottom: 10px; }
+        .vol-grupo h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-light);
+            background: var(--surface-alt);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .interp-box {
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .interp-box .titulo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .interp-box .nota {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .obs-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 16px;
+        }
+        .obs-box h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .obs-box p { font-size: 13.5px; line-height: 1.55; }
+
+        .hidden { display: none !important; }
+
+        .vazio-msg {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 13px;
+            padding: 4px 0;
+        }
+
+        .print-footer {
+            margin-top: 30px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
             .grid-2 { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr 1fr; }
+            .top-bar h1 { font-size: 18px; }
         }
-        .info-box {
-            background: #e8f0fe;
-            border-left: 4px solid #003366;
-            padding: 10px 15px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 14px;
+
+        @media print {
+            body { background: #fff; }
+            .top-bar { background: #fff; border-bottom: 3px solid var(--primary); }
+            .top-bar h1 { color: var(--primary); }
+            .top-bar span { color: var(--text-muted); }
+            .no-print { display: none !important; }
+            .relatorio-wrap { margin-top: 0; }
+            .relatorio { box-shadow: none; border: none; padding: 0; }
+            .card { box-shadow: none; }
+            .wrapper { padding: 0; }
         }
-        .info-box strong { color: #003366; }
     </style>
 </head>
 <body>
-<div class="container" id="app">
-    <h1>📋 Sistema de Sondagem – Material Horizonte</h1>
 
-    <div class="grid-2">
-        <!-- Formulário -->
-        <div class="form-section">
-            <h2>📌 Dados do Estudante</h2>
+<!-- ═══════ BARRA SUPERIOR ═══════ -->
+<div class="top-bar">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#c9963b"/>
+        <path d="M8 22V10l8 6-8 6zm8-6l8-6v12l-8-6z" fill="#fff"/>
+    </svg>
+    <div>
+        <h1>Sistema de Sondagem — Material Horizonte</h1>
+        <span>Seduc-SP · Projeto Professor Tutor · Anos Finais</span>
+    </div>
+</div>
+
+<div class="wrapper">
+
+    <!-- ═══════ GRID PRINCIPAL ═══════ -->
+    <div class="grid-2 no-print">
+
+        <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+        <div class="card">
+            <h2><span class="icon">1</span> Dados do Estudante</h2>
+
             <div class="form-group">
-                <label>Nome do Estudante</label>
-                <input type="text" id="nome" placeholder="Ex: Ana Clara">
+                <label for="nome">Nome do Estudante</label>
+                <input type="text" id="nome" placeholder="Ex.: Ana Clara Santos">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="form-group">
+                    <label for="turma">Turma</label>
+                    <input type="text" id="turma" placeholder="Ex.: 6º B">
+                </div>
+                <div class="form-group">
+                    <label for="data">Data da Sondagem</label>
+                    <input type="date" id="data">
+                </div>
             </div>
             <div class="form-group">
-                <label>Turma</label>
-                <input type="text" id="turma" placeholder="Ex: 5º A">
-            </div>
-            <div class="form-group">
-                <label>Data da Sondagem</label>
-                <input type="date" id="data">
-            </div>
-            <div class="form-group">
-                <label>Disciplina</label>
+                <label for="disciplina">Disciplina</label>
                 <select id="disciplina">
                     <option value="LP">Língua Portuguesa</option>
                     <option value="MT">Matemática</option>
@@ -205,440 +500,762 @@
             </div>
 
             <div class="info-box">
-                <strong>Regra fundamental:</strong> O percurso deve ser seguido na ordem crescente dos Módulos (M1 → M2 → M3 → M4) e, dentro de cada Módulo, respeitar a ordem sequencial das Cenas.[reference:5]
+                <strong>Regra fundamental:</strong> O percurso segue a ordem crescente dos Módulos (M1 → M2 → M3 → M4) e, dentro de cada Módulo, a sequência das Cenas. Não é permitido pular cenas ou módulos.
+                <div class="nivel-legenda">
+                    <div class="nl-v">🟢 Verde: Consolidou</div>
+                    <div class="nl-a">🟡 Amarelo: Em progresso</div>
+                    <div class="nl-r">🔴 Vermelho: Não adquirido</div>
+                </div>
             </div>
 
-            <h2 style="margin-top:20px;">📍 Posição Inicial (Início do Período)</h2>
+            <!-- POSIÇÃO INICIAL -->
+            <div class="section-label">📍 Posição Inicial (Início do Período)</div>
             <div class="form-row">
                 <div class="form-group">
-                    <label>Volume</label>
+                    <label for="vol_ini">Volume</label>
                     <select id="vol_ini">
                         <option value="Aquisição">Aquisição</option>
                         <option value="Consolidação">Consolidação</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Módulo</label>
+                    <label for="mod_ini">Módulo</label>
                     <select id="mod_ini">
-                        <option value="1">1</option><option value="2">2</option>
-                        <option value="3">3</option><option value="4">4</option>
+                        <option value="1">M1</option>
+                        <option value="2">M2</option>
+                        <option value="3">M3</option>
+                        <option value="4">M4</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Cena</label>
-                    <select id="cena_ini">
-                        <option value="1">1</option><option value="2">2</option>
-                        <option value="3">3</option><option value="4">4</option>
-                        <option value="5">5</option><option value="6">6</option>
-                        <option value="7">7</option><option value="8">8</option>
-                        <option value="9">9</option><option value="10">10</option>
-                    </select>
+                    <label for="cena_ini">Cena</label>
+                    <select id="cena_ini"><option value="1">C1</option></select>
                 </div>
                 <div class="form-group">
-                    <label>Nível</label>
+                    <label for="nivel_ini">Nível</label>
                     <select id="nivel_ini">
-                        <option value="Vermelho">Vermelho</option>
-                        <option value="Amarelo">Amarelo</option>
-                        <option value="Verde">Verde</option>
+                        <option value="Vermelho">🔴 Vermelho</option>
+                        <option value="Amarelo">🟡 Amarelo</option>
+                        <option value="Verde">🟢 Verde</option>
                     </select>
                 </div>
             </div>
+            <div id="cena_info_ini" class="cena-desc"></div>
 
-            <h2 style="margin-top:20px;">📍 Posição Atual (Após Intervenção)</h2>
+            <!-- POSIÇÃO ATUAL -->
+            <div class="section-label">📍 Posição Atual (Após Intervenção)</div>
             <div class="form-row">
                 <div class="form-group">
-                    <label>Volume</label>
+                    <label for="vol_atual">Volume</label>
                     <select id="vol_atual">
                         <option value="Aquisição">Aquisição</option>
                         <option value="Consolidação">Consolidação</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Módulo</label>
+                    <label for="mod_atual">Módulo</label>
                     <select id="mod_atual">
-                        <option value="1">1</option><option value="2">2</option>
-                        <option value="3">3</option><option value="4">4</option>
+                        <option value="1">M1</option>
+                        <option value="2">M2</option>
+                        <option value="3">M3</option>
+                        <option value="4">M4</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Cena</label>
-                    <select id="cena_atual">
-                        <option value="1">1</option><option value="2">2</option>
-                        <option value="3">3</option><option value="4">4</option>
-                        <option value="5">5</option><option value="6">6</option>
-                        <option value="7">7</option><option value="8">8</option>
-                        <option value="9">9</option><option value="10">10</option>
-                    </select>
+                    <label for="cena_atual">Cena</label>
+                    <select id="cena_atual"><option value="1">C1</option></select>
                 </div>
                 <div class="form-group">
-                    <label>Nível</label>
+                    <label for="nivel_atual">Nível</label>
                     <select id="nivel_atual">
-                        <option value="Vermelho">Vermelho</option>
-                        <option value="Amarelo">Amarelo</option>
-                        <option value="Verde">Verde</option>
+                        <option value="Vermelho">🔴 Vermelho</option>
+                        <option value="Amarelo">🟡 Amarelo</option>
+                        <option value="Verde">🟢 Verde</option>
                     </select>
                 </div>
             </div>
+            <div id="cena_info_atual" class="cena-desc"></div>
 
-            <div class="form-group">
-                <label>Observações (opcional)</label>
-                <textarea id="obs" rows="3" placeholder="Pontos fortes, dificuldades específicas..."></textarea>
+            <!-- OBSERVAÇÕES -->
+            <div class="form-group" style="margin-top:14px;">
+                <label for="obs">Observações (opcional)</label>
+                <textarea id="obs" rows="3" placeholder="Pontos fortes, dificuldades específicas, estratégias utilizadas..."></textarea>
             </div>
 
-            <div class="actions">
-                <button class="btn" onclick="gerarRelatorio()">📄 Gerar Relatório</button>
-                <button class="btn btn-success" onclick="salvarEstudante()">💾 Salvar</button>
-                <button class="btn btn-secondary" onclick="limparForm()">🧹 Limpar</button>
+            <!-- BOTÕES -->
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="gerarRelatorio()">📄 Gerar Relatório</button>
+                <button class="btn btn-accent" onclick="salvarEstudante()">💾 Salvar</button>
+                <button class="btn btn-ghost" onclick="limparForm()">🧹 Limpar</button>
             </div>
         </div>
 
-        <!-- Lista de estudantes salvos -->
-        <div class="form-section">
-            <h2>📂 Estudantes Salvos</h2>
-            <div id="listaEstudantes">
-                <p style="color:#6c7a8d;">Nenhum estudante salvo ainda.</p>
+        <!-- COLUNA DIREITA: LISTA + EXPORTAR -->
+        <div>
+            <div class="card">
+                <h2><span class="icon">2</span> Estudantes Salvos</h2>
+                <div id="listaEstudantes">
+                    <p class="vazio-msg">Nenhum estudante salvo ainda.</p>
+                </div>
             </div>
-            <div class="export-import">
-                <h3 style="font-size:16px; margin-bottom:6px;">📤 Exportar / 📥 Importar</h3>
-                <textarea id="jsonArea" placeholder="Cole aqui o JSON para importar ou clique em Exportar para copiar"></textarea>
-                <div style="margin-top:8px;">
-                    <button class="btn btn-secondary" onclick="exportarJSON()">📤 Exportar</button>
-                    <button class="btn btn-secondary" onclick="importarJSON()">📥 Importar</button>
-                    <button class="btn btn-danger" onclick="limparTodos()">🗑️ Limpar Todos</button>
+
+            <div class="card" style="margin-top:16px;">
+                <div class="export-area">
+                    <h3>📤 Exportar / 📥 Importar Dados</h3>
+                    <textarea id="jsonArea" placeholder="Cole o JSON aqui para importar ou clique em Exportar para gerar."></textarea>
+                    <div class="btn-row" style="margin-top:8px;">
+                        <button class="btn btn-ghost btn-sm" onclick="exportarJSON()">📤 Exportar</button>
+                        <button class="btn btn-ghost btn-sm" onclick="importarJSON()">📥 Importar</button>
+                        <button class="btn btn-danger btn-sm" onclick="limparTodos()">🗑️ Limpar Todos</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Relatório -->
-    <div id="relatorioContainer" class="relatorio hidden">
-        <h2>📋 Relatório de Sondagem</h2>
-        <div id="relatorioConteudo"></div>
+    <!-- ═══════ RELATÓRIO ═══════ -->
+    <div id="relatorioWrap" class="relatorio-wrap hidden">
+        <div class="relatorio" id="relatorioBox">
+            <div class="relatorio-header">📋 Relatório de Sondagem — Material Horizonte</div>
+            <div id="relatorioConteudo"></div>
+            <div class="print-footer">
+                Gerado pelo Sistema de Sondagem – Material Horizonte · Seduc-SP · <span id="printDate"></span>
+            </div>
+        </div>
+        <div class="btn-row no-print" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir Relatório</button>
+        </div>
     </div>
+
 </div>
 
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
 <script>
-    // ================== MAPEAMENTO COMPLETO DO MATERIAL HORIZONTE ==================
-    // Baseado em: https://pne-de-cai.github.io/tutormodulosecenas/
-    const MATERIAL_HORIZONTE = {
-        // Língua Portuguesa - Aquisição[reference:6]
-        LP: {
-            Aquisição: {
-                1: { cenas: [1], descricao: ' Sons da Língua Portuguesa' },
-                2: { cenas: [1,2,3,4,5,6,7,8], descricao: ' Símbolos, Alfabeto, Sílabas, Frases, Pontuação' },
-                3: { cenas: [1,2,3,4], descricao: ' Leitura de textos com e sem apoio de imagens' },
-                4: { cenas: [1,2,3,4], descricao: ' Organização de textos, Ditado, Reescrita, Criação de histórias' }
-            },
-            Consolidação: {
-                1: { cenas: [1,2], descricao: ' Sons da Língua, Histórias Faladas' },
-                2: { cenas: [1,2,3,4], descricao: ' Criação de palavras, Discriminação auditiva, Novos sons, Tipos de sílabas' },
-                3: { cenas: [1,2,3,4,5,6,7,8], descricao: ' Pontuação, Narrativa, Informações explícitas, Elementos visuais, Ideia central, Concordância' },
-                4: { cenas: [1,2,3,4,5,6], descricao: ' Concordância na escrita, Pontuação, Instruções, Textos do cotidiano, Fatos, Criação de narrativas' }
-            }
+// ═══════════════════════════════════════════════════
+// DADOS DO MATERIAL HORIZONTE
+// Fonte: https://pne-de-cai.github.io/tutormodulosecenas/
+// As cenas da Aquisição (LP e MT) e seus nomes foram
+// extraídos da fonte oficial. As cenas da Consolidação
+// seguem as descrições disponíveis e podem ser ajustadas
+// conforme o material impresso.
+// ═══════════════════════════════════════════════════
+
+const MH = {
+    LP: {
+        'Aquisição': {
+            1: [
+                { n:1, nome:'Sons da Língua Portuguesa', p:14 }
+            ],
+            2: [
+                { n:1, nome:'Símbolos e o Alfabeto', p:26 },
+                { n:2, nome:'Associação dos Sons às Letras', p:37 },
+                { n:3, nome:'Sílabas – Composição e Decomposição de Palavras', p:52 },
+                { n:4, nome:'Formar Novas Palavras', p:63 },
+                { n:5, nome:'Explorando Mais Sílabas', p:75 },
+                { n:6, nome:'Composição de Frases a Partir de Palavras', p:84 },
+                { n:7, nome:'A Pontuação das Frases', p:92 },
+                { n:8, nome:'Localizar Palavras em Textos', p:102 }
+            ],
+            3: [
+                { n:1, nome:'Leitura de Textos com Seis Linhas com Apoio de Imagens', p:110 },
+                { n:2, nome:'Leitura de Textos com Dez Linhas com Apoio de Imagens', p:119 },
+                { n:3, nome:'Leitura de Textos com Seis Linhas sem Apoio de Imagens', p:128 },
+                { n:4, nome:'Leitura de Textos com Dez Linhas sem Apoio de Imagens', p:135 }
+            ],
+            4: [
+                { n:1, nome:'Organizar Partes de Textos em Sequência Lógico-Temporal', p:144 },
+                { n:2, nome:'Ditado e Reescrita de Textos Ouvidos e Lidos', p:154 },
+                { n:3, nome:'Completar Histórias com Autonomia – Textos Curtos', p:164 },
+                { n:4, nome:'Criar Histórias com Autonomia – Textos Curtos', p:176 }
+            ]
         },
-        // Matemática - Aquisição[reference:7] e Consolidação[reference:8]
-        MT: {
-            Aquisição: {
-                1: { cenas: [1,2,3,4,5,6], descricao: ' Reconhecimento de números, Comparação, Sequência, Contagem' },
-                2: { cenas: [1,2,3,4,5,6], descricao: ' Adição, Agrupamento, Subtração' },
-                3: { cenas: [1,2,3,4], descricao: ' Formas geométricas, Sólidos, Orientação, Movimentos' },
-                4: { cenas: [1,2,3,4], descricao: ' Medidas, Tempo e Valor, Padronização, Gráficos' }
-            },
-            Consolidação: {
-                1: { cenas: [1,2,3,4], descricao: ' Leitura de números, Valor posicional, Comparação' },
-                2: { cenas: [1,2,3,4,5,6,7,8,9,10], descricao: ' Adição, Subtração, Multiplicação, Divisão, Frações, Porcentagem, Equações' },
-                3: { cenas: [1,2,3], descricao: ' Geometria, Simetria, Mapas' },
-                4: { cenas: [1,2,3], descricao: ' Medidas, Gráficos, Tabelas' }
-            }
+        'Consolidação': {
+            1: [
+                { n:1, nome:'Sons da Língua Portuguesa – Revisão e Ampliação' },
+                { n:2, nome:'Histórias Faladas e Escutadas' }
+            ],
+            2: [
+                { n:1, nome:'Criação de Palavras a Partir de Sílabas' },
+                { n:2, nome:'Discriminação Auditiva de Sons Próximos' },
+                { n:3, nome:'Novos Sons e Famílias Silábicas' },
+                { n:4, nome:'Tipos de Sílabas e Estruturas Silábicas' }
+            ],
+            3: [
+                { n:1, nome:'Uso Adequado da Pontuação' },
+                { n:2, nome:'Compreensão de Elementos da Narrativa' },
+                { n:3, nome:'Localização de Informações Explícitas no Texto' },
+                { n:4, nome:'Interpretação de Elementos Visuais e Textuais' },
+                { n:5, nome:'Identificação da Ideia Central do Texto' },
+                { n:6, nome:'Concordância Verbal e Nominal' },
+                { n:7, nome:'Coesão e Conectivos' },
+                { n:8, nome:'Leitura Interpretativa e Inferência' }
+            ],
+            4: [
+                { n:1, nome:'Concordância na Produção Escrita' },
+                { n:2, nome:'Pontuação em Produção de Texto' },
+                { n:3, nome:'Interpretação de Instruções e Orientações Escritas' },
+                { n:4, nome:'Leitura e Compreensão de Textos do Cotidiano' },
+                { n:5, nome:'Identificação de Fatos e Opiniões em Textos' },
+                { n:6, nome:'Criação de Narrativas com Autonomia' }
+            ]
         }
-    };
-
-    // ================== BANCO DE DADOS LOCAL ==================
-    function getEstudantes() {
-        const dados = localStorage.getItem('estudantesHorizonte');
-        return dados ? JSON.parse(dados) : [];
-    }
-
-    function setEstudantes(lista) {
-        localStorage.setItem('estudantesHorizonte', JSON.stringify(lista));
-    }
-
-    function salvarEstudante() {
-        const nome = document.getElementById('nome').value.trim();
-        if (!nome) { alert('Preencha o nome do estudante.'); return; }
-
-        const dados = {
-            id: Date.now(),
-            nome: nome,
-            turma: document.getElementById('turma').value.trim(),
-            data: document.getElementById('data').value,
-            disciplina: document.getElementById('disciplina').value,
-            vol_ini: document.getElementById('vol_ini').value,
-            mod_ini: parseInt(document.getElementById('mod_ini').value),
-            cena_ini: parseInt(document.getElementById('cena_ini').value),
-            nivel_ini: document.getElementById('nivel_ini').value,
-            vol_atual: document.getElementById('vol_atual').value,
-            mod_atual: parseInt(document.getElementById('mod_atual').value),
-            cena_atual: parseInt(document.getElementById('cena_atual').value),
-            nivel_atual: document.getElementById('nivel_atual').value,
-            obs: document.getElementById('obs').value.trim()
-        };
-
-        const lista = getEstudantes();
-        const index = lista.findIndex(e => e.nome.toLowerCase() === nome.toLowerCase() && e.turma === dados.turma);
-        if (index !== -1) {
-            if (!confirm(`Estudante "${nome}" já existe. Deseja atualizar?`)) return;
-            lista[index] = dados;
-        } else {
-            lista.push(dados);
-        }
-        setEstudantes(lista);
-        alert('Salvo com sucesso!');
-        listarEstudantes();
-    }
-
-    function listarEstudantes() {
-        const lista = getEstudantes();
-        const div = document.getElementById('listaEstudantes');
-        if (lista.length === 0) {
-            div.innerHTML = '<p style="color:#6c7a8d;">Nenhum estudante salvo ainda.</p>';
-            return;
-        }
-        let html = '<ul style="list-style:none; padding:0;">';
-        lista.forEach((e, i) => {
-            const disc = e.disciplina === 'LP' ? 'LP' : 'MT';
-            html += `<li style="padding:8px 12px; border-bottom:1px solid #dce3ed; display:flex; justify-content:space-between; align-items:center;">
-                <span><strong>${e.nome}</strong> (${e.turma}) - ${disc} ${e.vol_atual} M${e.mod_atual} C${e.cena_atual} Nível ${e.nivel_atual}</span>
-                <span>
-                    <button class="btn btn-secondary" style="padding:4px 12px; font-size:12px;" onclick="carregarEstudante(${i})">Abrir</button>
-                    <button class="btn btn-danger" style="padding:4px 12px; font-size:12px;" onclick="removerEstudante(${i})">🗑️</button>
-                </span>
-            </li>`;
-        });
-        html += '</ul>';
-        div.innerHTML = html;
-    }
-
-    function carregarEstudante(index) {
-        const lista = getEstudantes();
-        const e = lista[index];
-        if (!e) return;
-        document.getElementById('nome').value = e.nome;
-        document.getElementById('turma').value = e.turma;
-        document.getElementById('data').value = e.data || '';
-        document.getElementById('disciplina').value = e.disciplina || 'LP';
-        document.getElementById('vol_ini').value = e.vol_ini;
-        document.getElementById('mod_ini').value = e.mod_ini;
-        document.getElementById('cena_ini').value = e.cena_ini;
-        document.getElementById('nivel_ini').value = e.nivel_ini;
-        document.getElementById('vol_atual').value = e.vol_atual;
-        document.getElementById('mod_atual').value = e.mod_atual;
-        document.getElementById('cena_atual').value = e.cena_atual;
-        document.getElementById('nivel_atual').value = e.nivel_atual;
-        document.getElementById('obs').value = e.obs || '';
-        gerarRelatorio();
-    }
-
-    function removerEstudante(index) {
-        if (!confirm('Remover este estudante?')) return;
-        const lista = getEstudantes();
-        lista.splice(index, 1);
-        setEstudantes(lista);
-        listarEstudantes();
-    }
-
-    function limparForm() {
-        document.getElementById('nome').value = '';
-        document.getElementById('turma').value = '';
-        document.getElementById('data').value = '';
-        document.getElementById('obs').value = '';
-    }
-
-    function limparTodos() {
-        if (!confirm('Apagar TODOS os estudantes salvos?')) return;
-        setEstudantes([]);
-        listarEstudantes();
-        document.getElementById('jsonArea').value = '';
-    }
-
-    function exportarJSON() {
-        const lista = getEstudantes();
-        if (lista.length === 0) { alert('Nenhum dado para exportar.'); return; }
-        document.getElementById('jsonArea').value = JSON.stringify(lista, null, 2);
-        alert('Dados copiados para a área de texto. Copie e cole onde desejar.');
-    }
-
-    function importarJSON() {
-        const texto = document.getElementById('jsonArea').value.trim();
-        if (!texto) { alert('Cole o JSON na área de texto primeiro.'); return; }
-        try {
-            const dados = JSON.parse(texto);
-            if (!Array.isArray(dados)) throw new Error('Formato inválido: esperado array.');
-            setEstudantes(dados);
-            listarEstudantes();
-            alert('Importado com sucesso!');
-        } catch (e) {
-            alert('Erro ao importar: ' + e.message);
+    },
+    MT: {
+        'Aquisição': {
+            1: [
+                { n:1, nome:'Começar do Zero: Aprendendo a Reconhecer os Números', p:14 },
+                { n:2, nome:'Pouco ou Muito? Comparando Quantidades no Mundo Real', p:24 },
+                { n:3, nome:'Números com Sentido: Relacionando Quantidades e Símbolos', p:34 },
+                { n:4, nome:'Ordem é Tudo: Reconstruindo a Sequência dos Números', p:44 },
+                { n:5, nome:'Contar em Grupo: Organizando para Entender Melhor', p:54 },
+                { n:6, nome:'A Trilha dos Números: Organizando a Sequência para Avançar', p:64 }
+            ],
+            2: [
+                { n:1, nome:'Construção em Risco: Somando para Sobreviver', p:76 },
+                { n:2, nome:'Montagem Inteligente: Agrupando para Construir Melhor', p:86 },
+                { n:3, nome:'Peças Perdidas: Quanto Ainda Falta?', p:96 },
+                { n:4, nome:'Combinar para Fortalecer: Reforçando a Base do Abrigo', p:107 },
+                { n:5, nome:'Remover com Cuidado: Subtraindo sem Causar Danos', p:117 },
+                { n:6, nome:'Sobrevivência Calculada: Temos o Necessário?', p:127 }
+            ],
+            3: [
+                { n:1, nome:'O Mapa Perdido: Decifrando Formas Misteriosas', p:136 },
+                { n:2, nome:'As Chaves da Forma: Sólidos que Abrem Caminhos', p:146 },
+                { n:3, nome:'Orientação Subterrânea: Lendo Sinais para Não se Perder', p:156 },
+                { n:4, nome:'Movimentos Calculados: O Caminho Exato até a Porta Secreta', p:166 }
+            ],
+            4: [
+                { n:1, nome:'Estação de Sobrevivência: Medindo para Montar e Manter', p:178 },
+                { n:2, nome:'Tempo e Valor: Aprendendo do Passado para Prever o Futuro', p:187 },
+                { n:3, nome:'Sem Medida, Sem Controle: Por que Padronizar Importa?', p:197 },
+                { n:4, nome:'Leitura do Clima: Gráficos que Revelam o Futuro', p:207 }
+            ]
+        },
+        'Consolidação': {
+            1: [
+                { n:1, nome:'Códigos Esquecidos: Lendo Números para Decifrar Identidades' },
+                { n:2, nome:'Valor Posicional: Desmontando e Montando Números' },
+                { n:3, nome:'Comparando e Ordenando Números Grandes' },
+                { n:4, nome:'Números no Contexto do Mundo Real' }
+            ],
+            2: [
+                { n:1, nome:'Adição com Composição – Dezenas' },
+                { n:2, nome:'Adição com Composição – Centenas e Milhar' },
+                { n:3, nome:'Subtração com Decomposição – Dezenas' },
+                { n:4, nome:'Subtração com Decomposição – Centenas e Milhar' },
+                { n:5, nome:'Multiplicação como Adição Repetida' },
+                { n:6, nome:'Multiplicação – Tabuada e Estratégias' },
+                { n:7, nome:'Divisão como Repartição Justa' },
+                { n:8, nome:'Divisão como Medida e Agrupamento' },
+                { n:9, nome:'Frações e Porcentagem' },
+                { n:10, nome:'Equações e Incógnitas' }
+            ],
+            3: [
+                { n:1, nome:'Geometria Plana e Espacial' },
+                { n:2, nome:'Simetria e Transformações Geométricas' },
+                { n:3, nome:'Mapas, Coordenadas e Localização Espacial' }
+            ],
+            4: [
+                { n:1, nome:'Medidas e Unidades de Medida' },
+                { n:2, nome:'Leitura e Construção de Gráficos' },
+                { n:3, nome:'Tabelas e Organização de Dados' }
+            ]
         }
     }
+};
 
-    // ================== GERADOR DE RELATÓRIO ==================
-    function gerarRelatorio() {
-        const nome = document.getElementById('nome').value.trim();
-        if (!nome) { alert('Preencha o nome do estudante.'); return; }
+// ═══════════════════════════════════════════════════
+// FUNÇÕES AUXILIARES
+// ═══════════════════════════════════════════════════
 
-        const disciplina = document.getElementById('disciplina').value;
-        const discNome = disciplina === 'LP' ? 'Língua Portuguesa' : 'Matemática';
+function getCenas(disc, vol, mod) {
+    return (MH[disc] && MH[disc][vol] && MH[disc][vol][parseInt(mod)]) || [];
+}
 
-        const dados = {
-            nome: nome,
-            turma: document.getElementById('turma').value.trim(),
-            data: document.getElementById('data').value,
-            disciplina: disciplina,
-            vol_ini: document.getElementById('vol_ini').value,
-            mod_ini: parseInt(document.getElementById('mod_ini').value),
-            cena_ini: parseInt(document.getElementById('cena_ini').value),
-            nivel_ini: document.getElementById('nivel_ini').value,
-            vol_atual: document.getElementById('vol_atual').value,
-            mod_atual: parseInt(document.getElementById('mod_atual').value),
-            cena_atual: parseInt(document.getElementById('cena_atual').value),
-            nivel_atual: document.getElementById('nivel_atual').value,
-            obs: document.getElementById('obs').value.trim()
-        };
+function getNomeCena(disc, vol, mod, num) {
+    var arr = getCenas(disc, vol, mod);
+    var found = arr.find(function(c){ return c.n === parseInt(num); });
+    return found ? found.nome : '';
+}
 
-        // ===== FUNÇÃO PARA OBTER DESCRIÇÃO DA CENA =====
-        function getDescricaoCena(vol, mod, cena) {
-            try {
-                const modulo = MATERIAL_HORIZONTE[disciplina][vol][mod];
-                if (!modulo) return `Módulo ${mod} - Cena ${cena}`;
-                // Verifica se a cena existe no módulo
-                if (modulo.cenas.includes(cena)) {
-                    return `${modulo.descricao} (Cena ${cena})`;
-                }
-                return `Módulo ${mod} - Cena ${cena}`;
-            } catch {
-                return `Módulo ${mod} - Cena ${cena}`;
-            }
-        }
+function getPagCena(disc, vol, mod, num) {
+    var arr = getCenas(disc, vol, mod);
+    var found = arr.find(function(c){ return c.n === parseInt(num); });
+    return found && found.p ? found.p : null;
+}
 
-        // ===== GERAR LISTA DE HABILIDADES POR POSIÇÃO =====
-        function getHabilidades(vol, mod, cena) {
-            const habilidades = [];
-            const volumes = ['Aquisição', 'Consolidação'];
-            const mods = [1,2,3,4];
-            
-            volumes.forEach(v => {
-                mods.forEach(m => {
-                    const modulo = MATERIAL_HORIZONTE[disciplina]?.[v]?.[m];
-                    if (modulo) {
-                        modulo.cenas.forEach(c => {
-                            const hab = getDescricaoCena(v, m, c);
-                            // Comparar com a posição atual
-                            const ordemVol = { 'Aquisição': 0, 'Consolidação': 1 };
-                            const vAtual = ordemVol[vol];
-                            const vRef = ordemVol[v];
-                            if (vRef < vAtual || (vRef === vAtual && m < mod) || (vRef === vAtual && m === mod && c < cena)) {
-                                habilidades.push({ texto: hab, status: 'consolidado' });
-                            } else if (vRef === vAtual && m === mod && c === cena) {
-                                habilidades.push({ texto: hab, status: 'aprendizagem' });
-                            } else {
-                                habilidades.push({ texto: hab, status: 'nao-adquirido' });
-                            }
-                        });
-                    }
+function getOrdemLinear(disc) {
+    var ordem = [];
+    var vols = ['Aquisição', 'Consolidação'];
+    for (var vi = 0; vi < vols.length; vi++) {
+        var vol = vols[vi];
+        var mods = MH[disc] && MH[disc][vol];
+        if (!mods) continue;
+        var modKeys = Object.keys(mods).sort(function(a,b){ return parseInt(a) - parseInt(b); });
+        for (var mi = 0; mi < modKeys.length; mi++) {
+            var mod = parseInt(modKeys[mi]);
+            var cenas = mods[mod];
+            for (var ci = 0; ci < cenas.length; ci++) {
+                ordem.push({
+                    volume: vol,
+                    modulo: mod,
+                    cena: cenas[ci].n,
+                    nome: cenas[ci].nome,
+                    pag: cenas[ci].p || null
                 });
-            });
-
-            return habilidades;
+            }
         }
+    }
+    return ordem;
+}
 
-        // ===== APLICAR LÓGICA DE NÍVEL =====
-        let todasHabilidades = getHabilidades(dados.vol_atual, dados.mod_atual, dados.cena_atual);
-        
-        // Se nível Verde: habilidades da cena atual viram consolidadas
-        if (dados.nivel_atual === 'Verde') {
-            todasHabilidades = todasHabilidades.map(h => {
-                if (h.status === 'aprendizagem') {
-                    return { ...h, status: 'consolidado' };
-                }
-                return h;
-            });
-        }
-        
-        // Se nível Vermelho: habilidades da cena atual viram não adquiridas
-        if (dados.nivel_atual === 'Vermelho') {
-            todasHabilidades = todasHabilidades.map(h => {
-                if (h.status === 'aprendizagem') {
-                    return { ...h, status: 'nao-adquirido' };
-                }
-                return h;
-            });
-        }
+function buscarIndice(ordem, vol, mod, cena) {
+    for (var i = 0; i < ordem.length; i++) {
+        if (ordem[i].volume === vol && ordem[i].modulo === mod && ordem[i].cena === cena) return i;
+    }
+    return -1;
+}
 
-        // Separar por status
-        const consolidadas = todasHabilidades.filter(h => h.status === 'consolidado').map(h => h.texto);
-        const aprendizagem = todasHabilidades.filter(h => h.status === 'aprendizagem').map(h => h.texto);
-        const naoAdquiridas = todasHabilidades.filter(h => h.status === 'nao-adquirido').map(h => h.texto);
+function esc(str) {
+    var d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+}
 
-        // ===== MONTAR RELATÓRIO =====
-        const nivelBadge = (nivel) => {
-            const cls = nivel === 'Verde' ? 'badge-verde' : nivel === 'Amarelo' ? 'badge-amarelo' : 'badge-vermelho';
-            return `<span class="badge ${cls}">${nivel}</span>`;
-        };
+function badgeHTML(nivel) {
+    var cls = nivel === 'Verde' ? 'badge-v' : nivel === 'Amarelo' ? 'badge-a' : 'badge-r';
+    return '<span class="badge ' + cls + '">' + esc(nivel) + '</span>';
+}
 
-        let relHtml = `
-            <div class="dados-aluno">
-                <span><strong>Nome:</strong> ${dados.nome}</span>
-                <span><strong>Turma:</strong> ${dados.turma || 'Não informada'}</span>
-                <span><strong>Data:</strong> ${dados.data || 'Não informada'}</span>
-                <span><strong>Disciplina:</strong> ${discNome}</span>
-            </div>
-            <div style="background:#eef3fa; padding:12px; border-radius:8px; margin-bottom:20px;">
-                <p><strong>Posição Inicial:</strong> ${dados.vol_ini} - Módulo ${dados.mod_ini} - Cena ${dados.cena_ini} - Nível ${nivelBadge(dados.nivel_ini)}</p>
-                <p><strong>Posição Atual:</strong> ${dados.vol_atual} - Módulo ${dados.mod_atual} - Cena ${dados.cena_atual} - Nível ${nivelBadge(dados.nivel_atual)}</p>
-                <p style="font-size:13px; color:#555; margin-top:6px;"><strong>Cena atual:</strong> ${getDescricaoCena(dados.vol_atual, dados.mod_atual, dados.cena_atual)}</p>
-            </div>
-            <div class="bloco">
-                <h3>✅ Habilidades Consolidadas (Domínio)</h3>
-                <ul>
-                    ${consolidadas.length > 0 ? consolidadas.map(h => `<li class="consolidado">${h}</li>`).join('') : '<li style="background:none; padding-left:0;">Nenhuma habilidade consolidada ainda.</li>'}
-                </ul>
-            </div>
-            <div class="bloco">
-                <h3>🟡 Habilidades em Aprendizagem (Desenvolvimento)</h3>
-                <ul>
-                    ${aprendizagem.length > 0 ? aprendizagem.map(h => `<li class="aprendizagem">${h}</li>`).join('') : '<li style="background:none; padding-left:0;">Nenhuma habilidade em aprendizagem.</li>'}
-                </ul>
-            </div>
-            <div class="bloco">
-                <h3>🔴 Habilidades Não Adquiridas</h3>
-                <ul>
-                    ${naoAdquiridas.length > 0 ? naoAdquiridas.map(h => `<li class="nao-adquirido">${h}</li>`).join('') : '<li style="background:none; padding-left:0;">Todas as habilidades foram consolidadas ou estão em aprendizagem.</li>'}
-                </ul>
-            </div>
-            ${dados.obs ? `<div class="bloco"><h3>📝 Observações</h3><p>${dados.obs}</p></div>` : ''}
-            <div style="margin-top:20px; border-top:1px solid #dce3ed; padding-top:15px; font-size:14px; color:#1a2a3a;">
-                <p><strong>Interpretação:</strong> Com base na evolução do estudante em ${discNome}, ele avançou de 
-                <strong>${dados.vol_ini} M${dados.mod_ini} C${dados.cena_ini}</strong> para 
-                <strong>${dados.vol_atual} M${dados.mod_atual} C${dados.cena_atual}</strong>, 
-                passando do nível <strong>${dados.nivel_ini}</strong> para <strong>${dados.nivel_atual}</strong>.
-                ${dados.nivel_atual === 'Verde' ? '✅ Isso indica que o estudante consolidou as habilidades esperadas para a cena atual e está pronto para avançar para a próxima cena.' :
-                  dados.nivel_atual === 'Amarelo' ? '🟡 O estudante ainda necessita de práticas adicionais para consolidar plenamente as habilidades da cena atual.' :
-                  '🔴 O estudante apresenta dificuldades significativas; recomenda-se intervenção intensiva e revisão dos fundamentos.'}
-                </p>
-                <p style="margin-top:8px; font-size:13px; color:#555;">
-                    <strong>Regra fundamental:</strong> O percurso deve ser seguido na ordem crescente dos Módulos (M1 → M2 → M3 → M4) e, dentro de cada Módulo, respeitar a ordem sequencial das Cenas.[reference:9]
-                </p>
-            </div>
-        `;
+// ═══════════════════════════════════════════════════
+// DROPDOWNS DINÂMICOS
+// ═══════════════════════════════════════════════════
 
-        document.getElementById('relatorioConteudo').innerHTML = relHtml;
-        document.getElementById('relatorioContainer').classList.remove('hidden');
+function atualizarCenas(prefix) {
+    var disc = document.getElementById('disciplina').value;
+    var vol  = document.getElementById('vol_' + prefix).value;
+    var mod  = parseInt(document.getElementById('mod_' + prefix).value);
+    var cenas = getCenas(disc, vol, mod);
+    var sel = document.getElementById('cena_' + prefix);
+    var valAtual = parseInt(sel.value);
+
+    sel.innerHTML = '';
+    for (var i = 0; i < cenas.length; i++) {
+        var opt = document.createElement('option');
+        opt.value = cenas[i].n;
+        opt.textContent = 'C' + cenas[i].n;
+        sel.appendChild(opt);
     }
 
-    // ================== INICIALIZAÇÃO ==================
+    // Mantém valor anterior se existir
+    var existe = cenas.find(function(c){ return c.n === valAtual; });
+    if (existe) {
+        sel.value = valAtual;
+    } else if (cenas.length > 0) {
+        sel.value = cenas[0].n;
+    }
+
+    mostrarInfoCena(prefix);
+}
+
+function mostrarInfoCena(prefix) {
+    var disc = document.getElementById('disciplina').value;
+    var vol  = document.getElementById('vol_' + prefix).value;
+    var mod  = parseInt(document.getElementById('mod_' + prefix).value);
+    var cena = parseInt(document.getElementById('cena_' + prefix).value);
+    var nome = getNomeCena(disc, vol, mod, cena);
+    var pag  = getPagCena(disc, vol, mod, cena);
+    var el   = document.getElementById('cena_info_' + prefix);
+    if (!el) return;
+
+    var txt = '';
+    if (nome) {
+        txt = '→ ' + nome;
+        if (pag) txt += '  (p. ' + pag + ')';
+    }
+    el.textContent = txt;
+}
+
+// ═══════════════════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════════════════
+
+function setupEvents() {
+    document.getElementById('disciplina').addEventListener('change', function(){
+        atualizarCenas('ini');
+        atualizarCenas('atual');
+    });
+
+    ['vol_ini','mod_ini'].forEach(function(id){
+        document.getElementById(id).addEventListener('change', function(){ atualizarCenas('ini'); });
+    });
+    ['vol_atual','mod_atual'].forEach(function(id){
+        document.getElementById(id).addEventListener('change', function(){ atualizarCenas('atual'); });
+    });
+
+    document.getElementById('cena_ini').addEventListener('change', function(){ mostrarInfoCena('ini'); });
+    document.getElementById('cena_atual').addEventListener('change', function(){ mostrarInfoCena('atual'); });
+}
+
+// ═══════════════════════════════════════════════════
+// CRUD — LOCALSTORAGE
+// ═══════════════════════════════════════════════════
+
+function getEstudantes() {
+    var d = localStorage.getItem('estudantesHorizonte');
+    return d ? JSON.parse(d) : [];
+}
+
+function setEstudantes(lista) {
+    localStorage.setItem('estudantesHorizonte', JSON.stringify(lista));
+}
+
+function coletar() {
+    return {
+        id: Date.now(),
+        nome: document.getElementById('nome').value.trim(),
+        turma: document.getElementById('turma').value.trim(),
+        data: document.getElementById('data').value,
+        disciplina: document.getElementById('disciplina').value,
+        vol_ini: document.getElementById('vol_ini').value,
+        mod_ini: parseInt(document.getElementById('mod_ini').value),
+        cena_ini: parseInt(document.getElementById('cena_ini').value),
+        nivel_ini: document.getElementById('nivel_ini').value,
+        vol_atual: document.getElementById('vol_atual').value,
+        mod_atual: parseInt(document.getElementById('mod_atual').value),
+        cena_atual: parseInt(document.getElementById('cena_atual').value),
+        nivel_atual: document.getElementById('nivel_atual').value,
+        obs: document.getElementById('obs').value.trim()
+    };
+}
+
+function salvarEstudante() {
+    var d = coletar();
+    if (!d.nome) { alert('Preencha o nome do estudante.'); return; }
+
+    var lista = getEstudantes();
+    var idx = -1;
+    for (var i = 0; i < lista.length; i++) {
+        if (lista[i].nome.toLowerCase() === d.nome.toLowerCase() && lista[i].turma === d.turma) {
+            idx = i; break;
+        }
+    }
+
+    if (idx !== -1) {
+        if (!confirm('Estudante "' + d.nome + '" já existe. Atualizar?')) return;
+        d.id = lista[idx].id;
+        lista[idx] = d;
+    } else {
+        lista.push(d);
+    }
+
+    setEstudantes(lista);
+    alert('Salvo com sucesso!');
     listarEstudantes();
+}
+
+function listarEstudantes() {
+    var lista = getEstudantes();
+    var div = document.getElementById('listaEstudantes');
+
+    if (lista.length === 0) {
+        div.innerHTML = '<p class="vazio-msg">Nenhum estudante salvo ainda.</p>';
+        return;
+    }
+
+    var html = '';
+    for (var i = 0; i < lista.length; i++) {
+        var e = lista[i];
+        var disc = e.disciplina === 'LP' ? 'LP' : 'MT';
+        html += '<div class="aluno-item">' +
+            '<div>' +
+                '<span class="aluno-nome">' + esc(e.nome) + '</span> ' +
+                '<span class="aluno-info">(' + esc(e.turma || '—') + ') · ' + disc + ' · ' +
+                esc(e.vol_atual) + ' M' + e.mod_atual + ' C' + e.cena_atual + ' ' +
+                badgeHTML(e.nivel_atual) +
+                '</span>' +
+            '</div>' +
+            '<div class="aluno-actions">' +
+                '<button class="btn btn-ghost btn-sm" onclick="carregarEstudante(' + i + ')">Abrir</button>' +
+                '<button class="btn btn-danger btn-sm" onclick="removerEstudante(' + i + ')">✕</button>' +
+            '</div>' +
+        '</div>';
+    }
+    div.innerHTML = html;
+}
+
+function carregarEstudante(idx) {
+    var lista = getEstudantes();
+    var e = lista[idx];
+    if (!e) return;
+
+    document.getElementById('nome').value = e.nome || '';
+    document.getElementById('turma').value = e.turma || '';
+    document.getElementById('data').value = e.data || '';
+    document.getElementById('disciplina').value = e.disciplina || 'LP';
+    document.getElementById('vol_ini').value = e.vol_ini;
+    document.getElementById('mod_ini').value = e.mod_ini;
+    document.getElementById('nivel_ini').value = e.nivel_ini;
+    document.getElementById('vol_atual').value = e.vol_atual;
+    document.getElementById('mod_atual').value = e.mod_atual;
+    document.getElementById('nivel_atual').value = e.nivel_atual;
+    document.getElementById('obs').value = e.obs || '';
+
+    atualizarCenas('ini');
+    atualizarCenas('atual');
+
+    document.getElementById('cena_ini').value = e.cena_ini;
+    document.getElementById('cena_atual').value = e.cena_atual;
+    mostrarInfoCena('ini');
+    mostrarInfoCena('atual');
+
+    gerarRelatorio();
+}
+
+function removerEstudante(idx) {
+    if (!confirm('Remover este estudante?')) return;
+    var lista = getEstudantes();
+    lista.splice(idx, 1);
+    setEstudantes(lista);
+    listarEstudantes();
+}
+
+function limparForm() {
+    document.getElementById('nome').value = '';
+    document.getElementById('turma').value = '';
+    document.getElementById('obs').value = '';
+    document.getElementById('relatorioWrap').classList.add('hidden');
+}
+
+function limparTodos() {
+    if (!confirm('Apagar TODOS os estudantes salvos?')) return;
+    setEstudantes([]);
+    listarEstudantes();
+    document.getElementById('jsonArea').value = '';
+}
+
+function exportarJSON() {
+    var lista = getEstudantes();
+    if (lista.length === 0) { alert('Nenhum dado para exportar.'); return; }
+    document.getElementById('jsonArea').value = JSON.stringify(lista, null, 2);
+    alert('Dados exportados para a caixa de texto. Copie e guarde.');
+}
+
+function importarJSON() {
+    var txt = document.getElementById('jsonArea').value.trim();
+    if (!txt) { alert('Cole o JSON na caixa de texto primeiro.'); return; }
+    try {
+        var dados = JSON.parse(txt);
+        if (!Array.isArray(dados)) throw new Error('Formato inválido: esperado um array.');
+        setEstudantes(dados);
+        listarEstudantes();
+        alert('Importado com sucesso! ' + dados.length + ' registro(s).');
+    } catch (e) {
+        alert('Erro ao importar: ' + e.message);
+    }
+}
+
+// ═══════════════════════════════════════════════════
+// GERADOR DE RELATÓRIO
+// ═══════════════════════════════════════════════════
+
+function gerarRelatorio() {
+    var d = coletar();
+    if (!d.nome) { alert('Preencha o nome do estudante.'); return; }
+
+    var disc = d.disciplina;
+    var discNome = disc === 'LP' ? 'Língua Portuguesa' : 'Matemática';
+    var ordem = getOrdemLinear(disc);
+    var total = ordem.length;
+
+    var idxIni   = buscarIndice(ordem, d.vol_ini,   d.mod_ini,   d.cena_ini);
+    var idxAtual = buscarIndice(ordem, d.vol_atual, d.mod_atual, d.cena_atual);
+
+    if (idxIni === -1 || idxAtual === -1) {
+        alert('Erro interno: posição não encontrada no percurso. Verifique os dados.');
+        return;
+    }
+
+    var regressao = idxAtual < idxIni;
+    var avanco    = idxAtual - idxIni;
+    var pctAtual  = Math.round(((idxAtual + 1) / total) * 100);
+
+    var nomeIni   = getNomeCena(disc, d.vol_ini,   d.mod_ini,   d.cena_ini);
+    var nomeAtual = getNomeCena(disc, d.vol_atual, d.mod_atual, d.cena_atual);
+
+    // ── Categorizar cenas ──
+    var consolidadas  = [];
+    var aprendizagem  = [];
+    var naoAdquiridas = [];
+
+    for (var i = 0; i < ordem.length; i++) {
+        var c = ordem[i];
+        var label = c.volume + ' M' + c.modulo + ' · C' + c.cena + ': ' + c.nome;
+        if (c.pag) label += ' (p.' + c.pag + ')';
+        var item = { label: label, volume: c.volume, modulo: c.modulo };
+
+        if (i < idxAtual) {
+            consolidadas.push(item);
+        } else if (i === idxAtual) {
+            if (d.nivel_atual === 'Verde')      consolidadas.push(item);
+            else if (d.nivel_atual === 'Amarelo') aprendizagem.push(item);
+            else                                  naoAdquiridas.push(item);
+        } else {
+            naoAdquiridas.push(item);
+        }
+    }
+
+    // ── Função de renderização agrupada ──
+    function renderGrupo(lista, cssClass, vazioMsg) {
+        if (lista.length === 0) {
+            return '<p class="vazio-msg">' + vazioMsg + '</p>';
+        }
+
+        // Agrupar por volume
+        var grupos = {};
+        for (var j = 0; j < lista.length; j++) {
+            var v = lista[j].volume;
+            if (!grupos[v]) grupos[v] = [];
+            grupos[v].push(lista[j]);
+        }
+
+        var html = '';
+        var volKeys = Object.keys(grupos);
+        for (var k = 0; k < volKeys.length; k++) {
+            var vol = volKeys[k];
+            var arr = grupos[vol];
+            html += '<div class="vol-grupo">';
+            html += '<h4>📘 ' + esc(vol) + ' (' + arr.length + ' cena' + (arr.length > 1 ? 's' : '') + ')</h4>';
+            html += '<ul class="' + cssClass + '">';
+            for (var m = 0; m < arr.length; m++) {
+                html += '<li>' + esc(arr[m].label) + '</li>';
+            }
+            html += '</ul></div>';
+        }
+        return html;
+    }
+
+    // ── Montar HTML ──
+    var h = '';
+
+    // Dados do aluno
+    h += '<div class="dados-chip">';
+    h += '<span><strong>Nome:</strong> ' + esc(d.nome) + '</span>';
+    h += '<span><strong>Turma:</strong> ' + esc(d.turma || 'Não informada') + '</span>';
+    h += '<span><strong>Data:</strong> ' + (d.data ? d.data.split('-').reverse().join('/') : 'Não informada') + '</span>';
+    h += '<span><strong>Disciplina:</strong> ' + esc(discNome) + '</span>';
+    h += '</div>';
+
+    // Alerta regressão
+    if (regressao) {
+        h += '<div class="alert-box alert-red">⚠️ Atenção: a posição atual está ANTES da posição inicial. Verifique os dados ou avalie possível regressão no percurso.</div>';
+    }
+
+    // Posições
+    h += '<div class="pos-box">';
+    h += '<p><strong>Posição Inicial:</strong> ' + esc(d.vol_ini) + ' – Módulo ' + d.mod_ini + ' – Cena ' + d.cena_ini + ': ' + esc(nomeIni) + ' ' + badgeHTML(d.nivel_ini) + '</p>';
+    h += '<p style="margin-top:6px;"><strong>Posição Atual:</strong> ' + esc(d.vol_atual) + ' – Módulo ' + d.mod_atual + ' – Cena ' + d.cena_atual + ': ' + esc(nomeAtual) + ' ' + badgeHTML(d.nivel_atual) + '</p>';
+
+    // Barra de progresso
+    h += '<div class="progress-wrap">';
+    h += '<div class="progress-label">Progresso no percurso: ' + (idxAtual + 1) + ' de ' + total + ' cenas</div>';
+    h += '<div class="progress-bar">';
+    var corBarra = pctAtual >= 75 ? 'var(--green)' : pctAtual >= 40 ? 'var(--yellow)' : 'var(--red)';
+    h += '<div class="progress-fill" style="width:' + pctAtual + '%;background:' + corBarra + ';">' + pctAtual + '%</div>';
+    h += '</div></div>';
+
+    // Avanço
+    if (!regressao && avanco > 0) {
+        h += '<p style="margin-top:6px;font-size:13px;color:var(--green);">✅ Avançou <strong>' + avanco + ' cena' + (avanco > 1 ? 's' : '') + '</strong> neste período.</p>';
+    } else if (avanco === 0) {
+        h += '<p style="margin-top:6px;font-size:13px;color:var(--yellow);">⏸️ Permaneceu na mesma posição.</p>';
+    }
+    h += '</div>';
+
+    // Habilidades Consolidadas
+    h += '<div class="hab-section">';
+    h += '<h3>✅ Habilidades Consolidadas — ' + consolidadas.length + ' cena' + (consolidadas.length !== 1 ? 's' : '') + '</h3>';
+    h += renderGrupo(consolidadas, 'hab-consolidado', 'Nenhuma habilidade consolidada ainda.');
+    h += '</div>';
+
+    // Em Aprendizagem
+    h += '<div class="hab-section">';
+    h += '<h3>🟡 Habilidades em Aprendizagem — ' + aprendizagem.length + ' cena' + (aprendizagem.length !== 1 ? 's' : '') + '</h3>';
+    h += renderGrupo(aprendizagem, 'hab-aprendizagem', 'Nenhuma habilidade em aprendizagem no momento.');
+    h += '</div>';
+
+    // Não Adquiridas
+    h += '<div class="hab-section">';
+    h += '<h3>🔴 Habilidades Não Adquiridas / Não Iniciadas — ' + naoAdquiridas.length + ' cena' + (naoAdquiridas.length !== 1 ? 's' : '') + '</h3>';
+    h += renderGrupo(naoAdquiridas, 'hab-nao', 'Todas consolidadas ou em aprendizagem!');
+    h += '</div>';
+
+    // Observações
+    if (d.obs) {
+        h += '<div class="obs-box"><h4>📝 Observações do Professor</h4><p>' + esc(d.obs) + '</p></div>';
+    }
+
+    // Interpretação
+    h += '<div class="interp-box">';
+    h += '<div class="titulo">📊 Interpretação Pedagógica</div>';
+
+    if (regressao) {
+        h += '<p>O estudante apresentou <strong>regressão</strong>: saiu de <strong>' + esc(d.vol_ini) + ' M' + d.mod_ini + ' C' + d.cena_ini + '</strong> e retornou para <strong>' + esc(d.vol_atual) + ' M' + d.mod_atual + ' C' + d.cena_atual + '</strong>. ';
+        h += 'Pode indicar dificuldades nos conteúdos avançados e necessidade de retomar fundamentos.</p>';
+    } else if (d.nivel_atual === 'Verde') {
+        h += '<p>O estudante <strong>consolidou</strong> as habilidades da cena <strong>"' + esc(nomeAtual) + '"</strong> e está <strong>apto a avançar</strong> para a próxima cena. ';
+        h += 'Recomenda-se prosseguir mantendo verificação periódica.</p>';
+    } else if (d.nivel_atual === 'Amarelo') {
+        h += '<p>O estudante está em <strong>desenvolvimento</strong> na cena <strong>"' + esc(nomeAtual) + '"</strong>. ';
+        h += 'Recomenda-se ampliar práticas e atividades de fixação antes de avançar.</p>';
+    } else {
+        h += '<p>O estudante apresenta <strong>dificuldades significativas</strong> na cena <strong>"' + esc(nomeAtual) + '"</strong>. ';
+        h += 'Recomenda-se <strong>intervenção intensiva</strong>: revisão da cena anterior, materiais concretos e acompanhamento individualizado.</p>';
+    }
+
+    // Cenas restantes
+    var restPorVol = {};
+    for (var r = 0; r < naoAdquiridas.length; r++) {
+        var vv = naoAdquiridas[r].volume;
+        restPorVol[vv] = (restPorVol[vv] || 0) + 1;
+    }
+    var partes = Object.keys(restPorVol).map(function(vv){
+        return restPorVol[vv] + ' em ' + vv;
+    });
+    if (naoAdquiridas.length > 0) {
+        h += '<p style="margin-top:6px;font-size:13px;color:var(--text-muted);">Restam <strong>' + naoAdquiridas.length + ' cena' + (naoAdquiridas.length > 1 ? 's' : '') + '</strong> para conclusão total (' + partes.join('; ') + ').</p>';
+    }
+
+    h += '<p class="nota">Regra: percurso segue M1 → M2 → M3 → M4 e, dentro de cada Módulo, a sequência das Cenas. Não pular.</p>';
+    h += '</div>';
+
+    // Data de geração
+    var agora = new Date();
+    document.getElementById('printDate').textContent =
+        agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+
+    document.getElementById('relatorioConteudo').innerHTML = h;
+    document.getElementById('relatorioWrap').classList.remove('hidden');
+
+    // Scroll suave
+    setTimeout(function(){
+        document.getElementById('relatorioWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+}
+
+// ═══════════════════════════════════════════════════
+// INICIALIZAÇÃO
+// ═══════════════════════════════════════════════════
+
+(function init() {
     document.getElementById('data').value = new Date().toISOString().split('T')[0];
+    atualizarCenas('ini');
+    atualizarCenas('atual');
+    setupEvents();
+    listarEstudantes();
+})();
 </script>
 
 </body>
